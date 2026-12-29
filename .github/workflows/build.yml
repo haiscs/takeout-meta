@@ -1,0 +1,38 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup default stable
+
+      - name: Formato y lint
+        run: |
+          cargo fmt --all --check
+          cargo clippy --release --all-targets -- -D warnings
+
+      - name: Pruebas
+        run: cargo test --release
+
+      # Igual que el .exe publicado: el script comprueba que no lleva rutas locales.
+      - name: Compilar
+        shell: pwsh
+        run: ./scripts/build-release.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: takeout-meta-x64
+          path: target/release/takeout-meta.exe

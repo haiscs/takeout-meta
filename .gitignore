@@ -1,0 +1,30 @@
+# Compilación
+/target
+*.exe
+*.pdb
+
+# Datos personales: nunca deben entrar en el repositorio
+*.json
+*.csv
+*.log
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*.heif
+*.gif
+*.mp4
+*.mov
+
+# Excepciones: el icono y las capturas (hechas con fotos inventadas)
+!/icon/*.png
+!/docs/screenshots/*.png
+
+# Copias y archivos del editor
+*.bak*
+*.tmp
+.vscode/
+.idea/
+.claude/
+__pycache__/
